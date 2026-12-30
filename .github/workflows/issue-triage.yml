@@ -1,13 +1,18 @@
 name: Issue triage
 on: [issues]
+permissions:
+  contents: read
 jobs:
   triage:
-    permissions: write-all
+    permissions:
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - name: Classify issue
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
-          python triage.py "${{ github.event.issue.title }}"
+          python triage.py "$ISSUE_TITLE"
