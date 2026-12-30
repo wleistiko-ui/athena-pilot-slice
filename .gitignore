@@ -1,0 +1,13 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Build outputs
+*.log
